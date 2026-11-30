@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faith — Faith — The Heretic's God</title>
+    <meta name="description" content="Faith — The Heretic's God By Natalie Cole-Clift Spiva." />
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <style>
+      :root {
+        --vibes-accent: #7c3aed;
+        --bg: #0b0710;
+        --panel: #130d1e;
+        --border: rgba(124, 58, 237, 0.28);
+        --text: #e9e3f5;
+        --muted: #a99fc2;
+        --accent-2: #c084fc;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgba(124,58,237,.18), transparent 60%),
+          radial-gradient(900px 500px at 0% 0%, rgba(192,132,252,.10), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+      a { color: var(--accent-2); }
+
+      /* ---- top bar (screen chrome) ---- */
+      header.site-bar {
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: blur(12px);
+        background: rgba(11, 7, 16, 0.72);
+        border-bottom: 1px solid var(--border);
+      }
+      .bar {
+        max-width: 960px; margin: 0 auto; padding: .85rem 1.1rem;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      }
+      .logo { font-weight: 800; letter-spacing: -.01em; text-decoration: none; color: var(--text); }
+      .logo span { color: var(--accent-2); }
+      .bar-actions { display: flex; align-items: center; gap: 1rem; }
+      .raw-link { font-size: .9rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+      .raw-link:hover { color: var(--accent-2); }
+      button.pdf {
+        display: inline-flex; align-items: center; gap: .55rem;
+        background: linear-gradient(135deg, var(--vibes-accent), #9d5cff);
+        color: #fff; border: 0; border-radius: 10px;
+        padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer;
+        box-shadow: 0 8px 24px -8px rgba(124, 58, 237, 0.35);
+        transition: transform .12s ease, box-shadow .2s ease;
+        white-space: nowrap;
+      }
+      button.pdf:hover:not(:disabled) { transform: translateY(-1px); }
+      button.pdf:disabled { opacity: .45; cursor: wait; }
+
+      main { max-width: 960px; margin: 0 auto; padding: 2.4rem 1.1rem 4rem; }
+      .eyebrow {
+        text-transform: uppercase; letter-spacing: .22em;
+        font-size: .78rem; font-weight: 700; color: var(--accent-2);
+        margin: 0 0 1rem;
+      }
+
+      /* ---- rendered document ---- */
+      article.doc {
+        max-width: 44rem; margin: 0 auto;
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: 1.13rem; line-height: 1.78; color: #ece7f7;
+      }
+      article.doc h1, article.doc h2, article.doc h3, article.doc h4 {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: #fff; letter-spacing: -.02em; line-height: 1.2;
+      }
+      article.doc h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin: 0 0 1.2rem; }
+      article.doc h2 { font-size: 1.55rem; margin: 2.6rem 0 .8rem; }
+      article.doc h3 { font-size: 1.22rem; margin: 2.1rem 0 .6rem; color: var(--accent-2); }
+      article.doc p { margin: 0 0 1.25rem; }
+      article.doc hr { border: 0; border-top: 1px solid var(--border); margin: 2.4rem 0; }
+      article.doc blockquote {
+        margin: 1.6rem 0; padding: .4rem 0 .4rem 1.2rem;
+        border-left: 3px solid var(--vibes-accent); color: var(--muted);
+      }
+      article.doc ul, article.doc ol { margin: 0 0 1.25rem; padding-left: 1.6rem; }
+      article.doc li { margin-bottom: .45rem; }
+      article.doc code {
+        font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        font-size: .88em; background: var(--panel); padding: .12em .35em; border-radius: 6px;
+      }
+      article.doc pre {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+        padding: 1rem 1.2rem; overflow: auto;
+      }
+      article.doc pre code { background: none; padding: 0; }
+      article.doc img { max-width: 100%; height: auto; border-radius: 10px; }
+      .status { color: var(--muted); font-family: Inter, system-ui, sans-serif; font-size: 1rem; }
+      .status a { color: var(--accent-2); }
+
+      footer.site-foot {
+        border-top: 1px solid var(--border); margin-top: 2rem;
+        color: var(--muted); font-size: .85rem;
+      }
+      footer.site-foot .bar { display: block; text-align: center; line-height: 1.9; }
+      ::selection { background: rgba(124,58,237,.45); }
+
+      /* ---- print: a clean document, no chrome ---- */
+      @page { margin: 2.2cm 2cm; }
+      @media print {
+        header.site-bar, .eyebrow, footer.site-foot { display: none !important; }
+        body { background: #fff; color: #000; min-height: auto; }
+        main { max-width: none; margin: 0; padding: 0; }
+        article.doc { max-width: none; color: #000; font-size: 11.5pt; line-height: 1.6; }
+        article.doc h1, article.doc h2, article.doc h3, article.doc h4 { color: #000; break-after: avoid; }
+        article.doc h3 { color: #000; }
+        article.doc a { color: #000; text-decoration: none; }
+        article.doc hr { border-top: 1px solid #999; }
+        article.doc blockquote { color: #222; border-left: 3px solid #666; }
+        article.doc code, article.doc pre { background: #f2f2f2; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-bar">
+      <div class="bar">
+        <a class="logo" href="/">Natalie Cole-Clift <span>Spiva</span></a>
+        <div class="bar-actions">
+          <a class="raw-link" href="faith.md">Raw source (.md)</a>
+          <button class="pdf" id="pdf-btn" type="button" disabled>Download PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">Faith</p>
+      <article class="doc" id="content">
+        <p class="status" id="status">Loading the document&hellip;</p>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <div class="bar">
+        This page renders the current source document,
+        <a href="faith.md">faith.md</a> &middot;
+        <a href="/">Back to home</a>
+      </div>
+    </footer>
+
+    <script src="assets/marked.min.js"></script>
+    <script>
+      (function () {
+        var el = document.getElementById('content');
+        var btn = document.getElementById('pdf-btn');
+        btn.addEventListener('click', function () { window.print(); });
+        fetch('faith.md')
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          })
+          .then(function (md) {
+            marked.setOptions({ gfm: true, breaks: false });
+            el.innerHTML = marked.parse(md);
+            btn.disabled = false;
+          })
+          .catch(function () {
+            el.innerHTML = '<p class="status">The document could not be loaded here. ' +
+              'You can read the raw source instead: ' +
+              '<a href="faith.md">faith.md</a></p>';
+          });
+      })();
+    </script>
+  </body>
+</html>
